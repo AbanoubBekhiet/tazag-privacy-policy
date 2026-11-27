@@ -1,0 +1,1496 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="سياسة الخصوصية لتطبيق طازج (tazag) — توضح كيفية جمع بياناتك الشخصية واستخدامها وحمايتها."
+    />
+    <meta name="theme-color" content="#5C7057" />
+    <title>سياسة الخصوصية — طازج | tazag</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&family=Tajawal:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #5c7057;
+        --on-primary: #ffffff;
+        --primary-hover: #50644b;
+        --primary-deep: #394c35;
+        --secondary: #89a482;
+        --on-secondary: #0a2009;
+        --soft-accent: #acc5a6;
+        --on-soft-accent: #1f241f;
+        --mint-surface: #d1edd3;
+        --on-mint-surface: #092010;
+        --surface: #f9fbf9;
+        --on-surface: #1f241f;
+        --on-surface-muted: #434842;
+        --on-surface-subtle: #5b605a;
+        --surface-card: #ffffff;
+        --surface-subtle: #eff1ef;
+        --splash-bg: #ececee;
+        --outline: #acc5a6;
+        --outline-subtle: #dfe4dc;
+        --radius-sm: 8px;
+        --radius-md: 12px;
+        --radius-lg: 16px;
+        --radius-xl: 20px;
+        --radius-full: 9999px;
+        --shadow-sm: 0 2px 10px rgba(31, 36, 31, 0.04);
+        --shadow-md: 0 10px 30px rgba(31, 36, 31, 0.07);
+        --font-display: 'Cairo', 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        --font-body: 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--surface);
+        color: var(--on-surface);
+        font-family: var(--font-body);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background-color: var(--surface);
+        background-image:
+          radial-gradient(circle at 92% 0%, rgba(209, 237, 211, 0.45) 0%, transparent 42%),
+          radial-gradient(circle at 5% 18%, rgba(172, 197, 166, 0.25) 0%, transparent 38%);
+        color: var(--on-surface);
+        line-height: 1.85;
+      }
+
+      /* Reading Progress Bar */
+      .progress-track {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: transparent;
+        z-index: 60;
+        pointer-events: none;
+      }
+
+      .progress-bar {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(270deg, var(--primary) 0%, var(--secondary) 100%);
+        transition: width 100ms linear;
+      }
+
+      /* Sticky Topbar */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(249, 251, 249, 0.92);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--outline-subtle);
+      }
+
+      .topbar-inner {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 12px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .brand-mark {
+        width: 44px;
+        height: 44px;
+        border-radius: var(--radius-md);
+        background: var(--splash-bg);
+        border: 1px solid var(--outline-subtle);
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        flex-shrink: 0;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .brand-mark img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .brand-mark svg {
+        width: 24px;
+        height: 24px;
+        color: var(--primary);
+      }
+
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.3;
+      }
+
+      .brand-title {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.08rem;
+        color: var(--on-surface);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .brand-en {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--primary);
+        background: var(--mint-surface);
+        padding: 1px 8px;
+        border-radius: var(--radius-full);
+      }
+
+      .brand-subtitle {
+        font-size: 0.82rem;
+        color: var(--on-surface-subtle);
+      }
+
+      .topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 9px 16px;
+        border-radius: var(--radius-md);
+        font-family: var(--font-body);
+        font-weight: 700;
+        font-size: 0.88rem;
+        cursor: pointer;
+        text-decoration: none;
+        border: 1px solid transparent;
+        transition:
+          background-color 120ms ease,
+          border-color 120ms ease,
+          transform 120ms ease;
+      }
+
+      .btn:active {
+        transform: scale(0.98);
+      }
+
+      .btn-outline {
+        background: var(--surface-card);
+        border-color: var(--outline-subtle);
+        color: var(--on-surface);
+      }
+
+      .btn-outline:hover {
+        background: var(--mint-surface);
+        border-color: var(--outline);
+        color: var(--on-mint-surface);
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: var(--on-primary);
+      }
+
+      .btn-primary:hover {
+        background: var(--primary-hover);
+      }
+
+      /* Page Layout */
+      .page-shell {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 28px 20px 64px;
+      }
+
+      /* Hero Header Card */
+      .hero-card {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-deep) 100%);
+        color: var(--on-primary);
+        border-radius: var(--radius-xl);
+        padding: 32px 28px;
+        box-shadow: var(--shadow-md);
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 24px;
+      }
+
+      .hero-card::after {
+        content: '';
+        position: absolute;
+        inset-inline-end: -60px;
+        top: -60px;
+        width: 240px;
+        height: 240px;
+        border-radius: 50%;
+        background: rgba(209, 237, 211, 0.14);
+        pointer-events: none;
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--mint-surface);
+        color: var(--on-mint-surface);
+        padding: 5px 12px;
+        border-radius: var(--radius-full);
+        font-size: 0.82rem;
+        font-weight: 700;
+        margin-bottom: 14px;
+      }
+
+      .hero-card h1 {
+        margin: 0 0 10px;
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: clamp(1.75rem, 3vw, 2.35rem);
+        line-height: 1.3;
+        color: var(--on-primary);
+      }
+
+      .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px 20px;
+        font-size: 0.94rem;
+        color: rgba(255, 255, 255, 0.92);
+        margin: 0 0 16px;
+      }
+
+      .hero-lead {
+        margin: 0;
+        max-width: 78ch;
+        font-size: 1rem;
+        color: rgba(255, 255, 255, 0.94);
+      }
+
+      /* Two-Column Content Grid */
+      .content-grid {
+        display: grid;
+        grid-template-columns: 300px minmax(0, 1fr);
+        gap: 24px;
+        align-items: start;
+      }
+
+      /* Sidebar TOC */
+      .toc-card {
+        position: sticky;
+        top: 84px;
+        background: var(--surface-card);
+        border: 1px solid var(--outline-subtle);
+        border-radius: var(--radius-lg);
+        padding: 20px;
+        box-shadow: var(--shadow-sm);
+        max-height: calc(100vh - 104px);
+        overflow-y: auto;
+      }
+
+      .toc-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding-bottom: 12px;
+        margin-bottom: 12px;
+        border-bottom: 1px solid var(--outline-subtle);
+      }
+
+      .toc-header h2 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--on-surface);
+      }
+
+      .toc-toggle {
+        display: none;
+        background: var(--surface-subtle);
+        border: 1px solid var(--outline-subtle);
+        border-radius: var(--radius-sm);
+        padding: 4px 10px;
+        font-family: var(--font-body);
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--on-surface-muted);
+        cursor: pointer;
+      }
+
+      .toc-search-wrap {
+        position: relative;
+        margin-bottom: 12px;
+      }
+
+      .toc-search {
+        width: 100%;
+        padding: 9px 12px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--outline-subtle);
+        background: var(--surface);
+        color: var(--on-surface);
+        font-family: var(--font-body);
+        font-size: 0.9rem;
+        outline: none;
+        transition: border-color 120ms ease, box-shadow 120ms ease;
+      }
+
+      .toc-search:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(92, 112, 87, 0.14);
+      }
+
+      .toc-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .toc-list .toc-list {
+        margin-top: 4px;
+        padding-inline-start: 14px;
+        border-inline-start: 1px solid var(--outline-subtle);
+      }
+
+      .toc-list li {
+        margin: 2px 0;
+      }
+
+      .toc-list a {
+        display: block;
+        padding: 6px 10px;
+        border-radius: var(--radius-sm);
+        color: var(--on-surface-muted);
+        text-decoration: none;
+        font-size: 0.88rem;
+        line-height: 1.5;
+        transition:
+          background-color 120ms ease,
+          color 120ms ease;
+      }
+
+      .toc-list a:hover {
+        background: var(--surface-subtle);
+        color: var(--on-surface);
+      }
+
+      .toc-list a.active {
+        background: var(--mint-surface);
+        color: var(--on-mint-surface);
+        font-weight: 700;
+      }
+
+      /* Main Policy Card */
+      .policy-card {
+        background: var(--surface-card);
+        border: 1px solid var(--outline-subtle);
+        border-radius: var(--radius-lg);
+        padding: 32px;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .intro-callout {
+        background: var(--surface);
+        border: 1px solid var(--outline-subtle);
+        border-inline-start: 4px solid var(--primary);
+        border-radius: var(--radius-md);
+        padding: 16px 20px;
+        margin-bottom: 24px;
+      }
+
+      .intro-callout p {
+        margin: 0 0 10px;
+      }
+
+      .intro-callout p:last-child {
+        margin-bottom: 0;
+      }
+
+      .policy-card h2 {
+        margin: 34px 0 14px;
+        padding-top: 22px;
+        border-top: 1px solid var(--outline-subtle);
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.38rem;
+        color: var(--primary-deep);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        scroll-margin-top: 90px;
+      }
+
+      .policy-card h2:first-of-type {
+        margin-top: 6px;
+        padding-top: 0;
+        border-top: none;
+      }
+
+      .policy-card h3 {
+        margin: 24px 0 10px;
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.14rem;
+        color: var(--on-surface);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        scroll-margin-top: 90px;
+      }
+
+      .policy-card h4 {
+        margin: 18px 0 8px;
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 1.03rem;
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        scroll-margin-top: 90px;
+      }
+
+      .heading-anchor {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: var(--radius-sm);
+        background: var(--surface-subtle);
+        color: var(--on-surface-subtle);
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: 700;
+        flex-shrink: 0;
+        opacity: 0.65;
+        transition:
+          opacity 120ms ease,
+          background-color 120ms ease,
+          color 120ms ease;
+      }
+
+      .heading-anchor:hover {
+        opacity: 1;
+        background: var(--mint-surface);
+        color: var(--on-mint-surface);
+      }
+
+      .policy-card p {
+        margin: 0 0 12px;
+        color: var(--on-surface-muted);
+        font-size: 1rem;
+      }
+
+      .policy-card ul {
+        margin: 0 0 16px;
+        padding-inline-start: 22px;
+        color: var(--on-surface-muted);
+      }
+
+      .policy-card li {
+        margin-bottom: 8px;
+      }
+
+      .policy-card li::marker {
+        color: var(--primary);
+      }
+
+      .policy-card li strong {
+        color: var(--on-surface);
+      }
+
+      .policy-card a:not(.heading-anchor) {
+        color: var(--primary);
+        font-weight: 700;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      .policy-card a:not(.heading-anchor):hover {
+        color: var(--primary-deep);
+      }
+
+      .contact-box {
+        margin-top: 14px;
+        padding: 18px 20px;
+        border-radius: var(--radius-md);
+        background: var(--surface);
+        border: 1px solid var(--outline);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .contact-box ul {
+        margin: 0;
+      }
+
+      /* Footer */
+      .footer {
+        max-width: 1180px;
+        margin: 24px auto 0;
+        padding: 18px 20px 36px;
+        border-top: 1px solid var(--outline-subtle);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        color: var(--on-surface-subtle);
+        font-size: 0.9rem;
+      }
+
+      /* Back to Top Button */
+      .back-to-top {
+        position: fixed;
+        bottom: 24px;
+        inset-inline-end: 24px;
+        z-index: 50;
+        width: 44px;
+        height: 44px;
+        border-radius: var(--radius-full);
+        border: none;
+        background: var(--primary);
+        color: var(--on-primary);
+        box-shadow: var(--shadow-md);
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(10px);
+        transition:
+          opacity 150ms ease,
+          visibility 150ms ease,
+          transform 150ms ease,
+          background-color 120ms ease;
+      }
+
+      .back-to-top.visible {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .back-to-top:hover {
+        background: var(--primary-hover);
+      }
+
+      /* Toast Banner */
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%) translateY(16px);
+        background: var(--primary-deep);
+        color: var(--on-primary);
+        padding: 10px 18px;
+        border-radius: var(--radius-full);
+        font-size: 0.9rem;
+        font-weight: 700;
+        box-shadow: var(--shadow-md);
+        opacity: 0;
+        pointer-events: none;
+        z-index: 70;
+        transition: opacity 180ms ease, transform 180ms ease;
+      }
+
+      .toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      /* Responsive */
+      @media (max-width: 960px) {
+        .content-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .toc-card {
+          position: static;
+          max-height: none;
+        }
+
+        .toc-toggle {
+          display: inline-flex;
+        }
+
+        .toc-body.collapsed {
+          display: none;
+        }
+
+        .policy-card {
+          padding: 22px 18px;
+        }
+      }
+
+      @media print {
+        .progress-track,
+        .topbar,
+        .toc-card,
+        .back-to-top,
+        .toast,
+        .heading-anchor {
+          display: none !important;
+        }
+
+        body {
+          background: #ffffff;
+        }
+
+        .page-shell {
+          padding: 0;
+        }
+
+        .content-grid {
+          display: block;
+        }
+
+        .hero-card {
+          background: #ffffff;
+          color: var(--on-surface);
+          border: 1px solid var(--outline-subtle);
+          box-shadow: none;
+        }
+
+        .hero-card h1,
+        .hero-meta,
+        .hero-lead {
+          color: var(--on-surface);
+        }
+
+        .policy-card {
+          border: none;
+          box-shadow: none;
+          padding: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#top" class="brand">
+          <div class="brand-mark">
+            <img
+              src="./logo.jpeg"
+              alt="شعار طازج"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
+            />
+            <svg
+              style="display: none"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">
+              طازج
+              <span class="brand-en">tazag</span>
+            </span>
+            <span class="brand-subtitle">مركز الخصوصية والشؤون القانونية</span>
+          </div>
+        </a>
+
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-outline" id="printBtn">طباعة / حفظ PDF</button>
+          <a href="mailto:abanwbbekhiet@gmail.com" class="btn btn-primary">تواصل معنا</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-shell" id="top">
+      <section class="hero-card">
+        <span class="hero-badge">سياسة الخصوصية الرسمية</span>
+        <h1>سياسة الخصوصية</h1>
+        <p class="hero-meta">
+          <span>
+            آخر تحديث: <time datetime="2026-11-27">27 نوفمبر 2026</time>
+          </span>
+          <span>•</span>
+          <span>التطبيق: طازج (مصر)</span>
+        </p>
+        <p class="hero-lead">
+          تصف سياسة الخصوصية هذه سياساتنا وإجراءاتنا بشأن جمع معلوماتك واستخدامها والإفصاح عنها عند
+          استخدامك للخدمة، كما توضح لك حقوق الخصوصية الخاصة بك وكيف يحميك القانون.
+        </p>
+      </section>
+
+      <div class="content-grid">
+        <aside class="toc-card" aria-label="فهرس المحتويات">
+          <div class="toc-header">
+            <h2 id="contents">المحتويات</h2>
+            <button
+              type="button"
+              class="toc-toggle"
+              id="tocToggle"
+              aria-expanded="true"
+              aria-controls="tocBody"
+            >
+              إخفاء
+            </button>
+          </div>
+
+          <div class="toc-body" id="tocBody">
+            <div class="toc-search-wrap">
+              <input
+                type="search"
+                id="policySearch"
+                class="toc-search"
+                placeholder="ابحث في الأقسام..."
+                aria-label="تصفية أقسام سياسة الخصوصية"
+              />
+            </div>
+
+            <ul class="toc-list" id="tocList">
+              <li><a href="#interpretation-and-definitions">1. التفسير والتعريفات</a></li>
+              <li>
+                <a href="#collecting-and-using-your-personal-information">
+                  2. جمع واستخدام معلوماتك الشخصية
+                </a>
+                <ul class="toc-list">
+                  <li>
+                    <a href="#types-of-data-collected">2.1 أنواع البيانات التي يتم جمعها</a>
+                    <ul class="toc-list">
+                      <li><a href="#personal-data">2.1.1 البيانات الشخصية</a></li>
+                      <li><a href="#usage-data">2.1.2 بيانات الاستخدام</a></li>
+                    </ul>
+                  </li>
+                  <li><a href="#use-of-your-personal-data">2.2 استخدام بياناتك الشخصية</a></li>
+                  <li><a href="#retention-of-your-personal-data">2.3 الاحتفاظ ببياناتك الشخصية</a></li>
+                  <li><a href="#transfer-of-your-personal-data">2.4 نقل بياناتك الشخصية</a></li>
+                  <li><a href="#delete-your-personal-data">2.5 حذف بياناتك الشخصية</a></li>
+                  <li>
+                    <a href="#disclosure-of-your-personal-data">2.6 الإفصاح عن بياناتك الشخصية</a>
+                    <ul class="toc-list">
+                      <li><a href="#business-transactions">2.6.1 المعاملات التجارية</a></li>
+                      <li><a href="#law-enforcement">2.6.2 إنفاذ القانون</a></li>
+                      <li><a href="#other-legal-requirements">2.6.3 المتطلبات القانونية الأخرى</a></li>
+                    </ul>
+                  </li>
+                  <li><a href="#security-of-your-personal-data">2.7 أمان بياناتك الشخصية</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#do-not-track-policy-as-required-by-california-online-privacy-protection-act-caloppa">
+                  3. سياسة «عدم التتبع» (CalOPPA)
+                </a>
+              </li>
+              <li><a href="#children-s-and-minors-privacy">4. خصوصية الأطفال والقُصّر</a></li>
+              <li><a href="#links-to-other-websites">5. الروابط لمواقع إلكترونية أخرى</a></li>
+              <li><a href="#changes-to-this-privacy-policy">6. التغييرات على سياسة الخصوصية</a></li>
+              <li><a href="#contact-us">7. تواصل معنا</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="policy-card" id="policyArticle">
+          <div class="intro-callout">
+            <p>
+              نستخدم بياناتك الشخصية لتقديم الخدمة وتحسينها. نحن نجمع معلوماتك ونستخدمها ونفصح عنها
+              وفقاً لما هو موضح في سياسة الخصوصية هذه، وحيثما يقتضي القانون المعمول به، لا نفعل ذلك
+              إلا عندما يكون لدينا أساس قانوني سليم للقيام بذلك، بما في ذلك موافقتك (حيثما تكون
+              الموافقة مطلوبة). تم إعداد سياسة الخصوصية هذه بمساعدة
+              <a
+                href="https://www.termsfeed.com/privacy-policy-generator/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                منشئ سياسة الخصوصية (Privacy Policy Generator)
+              </a>.
+            </p>
+          </div>
+
+          <h2 id="interpretation-and-definitions">
+            <span>1. التفسير والتعريفات</span>
+            <a class="heading-anchor" href="#interpretation-and-definitions" aria-label="نسخ رابط القسم">#</a>
+          </h2>
+          <h3><span>التفسير</span></h3>
+          <p>
+            تحمل المصطلحات المعرفة في هذه السياسة المعاني المحددة لها وفق الشروط التالية، ويكون لها
+            المعنى نفسه سواء وردت بصيغة المفرد أو بصيغة الجمع.
+          </p>
+          <h3><span>التعريفات</span></h3>
+          <p>لأغراض سياسة الخصوصية هذه:</p>
+          <ul>
+            <li>
+              <p>
+                <strong>الحساب (Account):</strong> يعني حساباً فريداً تم إنشاؤه لك للوصول إلى خدمتنا
+                أو أجزاء منها.
+              </p>
+            </li>
+            <li>
+              <p>
+                <strong>الشركة التابعة (Affiliate):</strong> تعني أي كيان يتحكم في أحد الأطراف أو
+                يخضع لسيطرته أو يخضع لسيطرة مشتركة معه، حيث تعني «السيطرة» امتلاك 50% أو أكثر من
+                الأسهم أو الحصص أو الأوراق المالية الأخرى التي تمنح حق التصويت لانتخاب المديرين أو
+                أي سلطة إدارية أخرى.
+              </p>
+            </li>
+            <li>
+              <p>
+                <strong>التطبيق (Application):</strong> يشير إلى تطبيق <strong>طازج (tazag)</strong>،
+                وهو البرنامج الذي توفره الشركة.
+              </p>
+            </li>
+            <li>
+              <p>
+                <strong>الشركة (Company):</strong> (يُشار إليها في سياسة الخصوصية هذه بـ «الشركة»
+                أو «نحن» أو «لنا» أو «خاصتنا») وتشير إلى <strong>طازج (tazag)</strong>.
+              </p>
+            </li>
+            <li>
+              <p><strong>الدولة / الولاية (Country/State):</strong> تشير إلى: <strong>مصر</strong>.</p>
+            </li>
+            <li>
+              <p>
+                <strong>الجهاز (Device):</strong> يعني أي جهاز يمكنه الوصول إلى الخدمة، مثل جهاز
+                الكمبيوتر أو الهاتف المحمول أو الجهاز اللوحي الرقمي.
+              </p>
+            </li>
+            <li>
+              <p>
+                <strong>عدم التتبع (Do Not Track - DNT):</strong> هو مفهوم تروج له الهيئات التنظيمية
+                الأمريكية، ولا سيما لجنة التجارة الفيدرالية الأمريكية (FTC)، لكي يطوّر قطاع الإنترنت
+                ويطبّق آلية تتيح لمستخدمي الإنترنت التحكم في تتبع أنشطتهم عبر المواقع الإلكترونية.
+              </p>
+            </li>
+            <li>
+              <p>
+                <strong>البيانات الشخصية (Personal Data / Personal Information):</strong> هي أي
+                معلومات تتعلق بفرد محدد أو يمكن تحديد هويته.
+              </p>
+              <p>
+                نستخدم مصطلحي «البيانات الشخصية» و«المعلومات الشخصية» بالتبادل ما لم ينص القانون على
+                مصطلح محدد.
+              </p>
+            </li>
+            <li>
+              <p><strong>الخدمة (Service):</strong> تشير إلى التطبيق.</p>
+            </li>
+            <li>
+              <p>
+                <strong>مقدّم الخدمة (Service Provider):</strong> يعني أي شخص طبيعي أو اعتباري
+                يعالج البيانات نيابةً عن الشركة، ويشير إلى الشركات أو الأفراد من الأطراف الثالثة
+                الذين تستعين بهم الشركة لتسهيل الخدمة أو تقديمها نيابةً عنها أو تنفيذ خدمات مرتبطة
+                بها أو مساعدتها في تحليل كيفية استخدام الخدمة.
+              </p>
+            </li>
+            <li>
+              <p>
+                <strong>بيانات الاستخدام (Usage Data):</strong> تشير إلى البيانات التي يتم جمعها
+                تلقائياً، سواء كانت ناتجة عن استخدام الخدمة أو من البنية التحتية للخدمة نفسها (على
+                سبيل المثال: مدة زيارة الصفحة).
+              </p>
+            </li>
+            <li>
+              <p><strong>المستخدم (User):</strong> يعني أي فرد يصل إلى الخدمة أو يستخدمها.</p>
+            </li>
+            <li>
+              <p>
+                <strong>أنت (You):</strong> يعني الفرد الذي يصل إلى الخدمة أو يستخدمها، أو الشركة
+                أو الكيان القانوني الآخر الذي يصل هذا الفرد إلى الخدمة أو يستخدمها نيابةً عنه، حسب
+                الأحوال.
+              </p>
+            </li>
+          </ul>
+
+          <h2 id="collecting-and-using-your-personal-information">
+            <span>2. جمع واستخدام معلوماتك الشخصية</span>
+            <a
+              class="heading-anchor"
+              href="#collecting-and-using-your-personal-information"
+              aria-label="نسخ رابط القسم"
+              >#</a
+            >
+          </h2>
+
+          <h3 id="types-of-data-collected">
+            <span>2.1 أنواع البيانات التي يتم جمعها</span>
+            <a class="heading-anchor" href="#types-of-data-collected" aria-label="نسخ رابط القسم">#</a>
+          </h3>
+
+          <h4 id="personal-data">
+            <span>2.1.1 البيانات الشخصية</span>
+            <a class="heading-anchor" href="#personal-data" aria-label="نسخ رابط القسم">#</a>
+          </h4>
+          <p>
+            أثناء استخدامك لخدمتنا، قد نطلب منك تزويدنا ببعض معلومات التعريف الشخصية التي يمكن
+            استخدامها للتواصل معك أو التعرف عليك. قد تشمل معلومات التعريف الشخصية، على سبيل المثال
+            لا الحصر، ما يلي:
+          </p>
+          <ul>
+            <li>الاسم الأول واسم العائلة</li>
+            <li>رقم الهاتف</li>
+            <li>العنوان، الولاية، المحافظة، الرمز البريدي، المدينة</li>
+          </ul>
+
+          <h4 id="usage-data">
+            <span>2.1.2 بيانات الاستخدام</span>
+            <a class="heading-anchor" href="#usage-data" aria-label="نسخ رابط القسم">#</a>
+          </h4>
+          <p>يتم جمع بيانات الاستخدام تلقائياً عند استخدام الخدمة.</p>
+          <p>
+            قد تتضمن بيانات الاستخدام معلومات مثل عنوان بروتوكول الإنترنت الخاص بجهازك (مثل عنوان
+            IP)، ونوع المتصفح، وإصدار المتصفح، وصفحات خدمتنا التي تزورها، ووقت وتاريخ زيارتك،
+            والوقت الذي تقضيه في تلك الصفحات، والمعرّفات الفريدة للجهاز، وغيرها من بيانات التشخيص.
+          </p>
+          <p>
+            عندما تصل إلى الخدمة عبر جهاز محمول أو من خلاله، قد نجمع تلقائياً معلومات معينة تشمل،
+            على سبيل المثال لا الحصر، نوع الجهاز المحمول الذي تستخدمه، والمعرّف الفريد لجهازك
+            المحمول، وعنوان IP لجهازك المحمول، ونظام تشغيل هاتفك المحمول، ونوع متصفح الإنترنت
+            المحمول الذي تستخدمه، والمعرّفات الفريدة للجهاز، وبيانات التشخيص الأخرى.
+          </p>
+          <p>
+            قد نجمع أيضاً المعلومات التي يرسلها متصفحك كلما زرت خدمتنا أو عندما تصل إلى الخدمة
+            عبر جهاز محمول أو من خلاله.
+          </p>
+
+          <h3 id="use-of-your-personal-data">
+            <span>2.2 استخدام بياناتك الشخصية</span>
+            <a class="heading-anchor" href="#use-of-your-personal-data" aria-label="نسخ رابط القسم">#</a>
+          </h3>
+          <p>يجوز للشركة استخدام البيانات الشخصية للأغراض التالية:</p>
+          <ul>
+            <li>
+              <p>
+                <strong>لتقديم خدمتنا وصيانتها:</strong> بما في ذلك مراقبة استخدام خدمتنا.
+              </p>
+            </li>
+            <li>
+              <p>
+                <strong>لإدارة حسابك:</strong> لإدارة تسجيلك كمستخدم للخدمة. يمكن أن تمنحك البيانات
+                الشخصية التي تقدمها إمكانية الوصول إلى الوظائف المختلفة للخدمة المتاحة لك كمستخدم
+                مسجل.
+              </p>
+            </li>
+            <li>
+              <p>
+                <strong>لتنفيذ العقود:</strong> إعداد والامتثال وتنفيذ عقد شراء المنتجات أو السلع أو
+                الخدمات التي اشتريتها أو أي عقد آخر مبرم معنا من خلال الخدمة.
+              </p>
+            </li>
+            <li>
+              <p>
+                <strong>للتواصل معك:</strong> للتواصل معك عبر البريد الإلكتروني أو المكالمات
+                الهاتفية أو الرسائل النصية (SMS) أو أشكال الاتصال الإلكتروني المماثلة الأخرى، مثل
+                الإشعارات الفورية (Push Notifications) لتطبيق الهاتف المحمول بشأن التحديثات أو
+                المراسلات الإعلامية المتعلقة بالوظائف أو المنتجات أو الخدمات المتعاقد عليها، بما في
+                ذلك تحديثات الأمان، عند الضرورة أو متى كان ذلك معقولاً لتنفيذها.
+              </p>
+            </li>
+            <li>
+              <p>
+                <strong>لتزويدك</strong> بالأخبار والعروض الخاصة والمعلومات العامة حول السلع
+                والخدمات والفعاليات الأخرى التي نقدمها والمماثلة لتلك التي اشتريتها بالفعل أو
+                استفسرت عنها. نرسل هذه المراسلات التسويقية فقط حيثما يسمح القانون المعمول به: فحيثما
+                تُشترط الموافقة المسبقة (على سبيل المثال، بموجب القوانين المعمول بها في المنطقة
+                الاقتصادية الأوروبية والمملكة المتحدة)، لن نرسلها إلا بموافقتك؛ وبخلاف ذلك، يجوز لنا
+                إرسالها حتى تختار إلغاء الاشتراك. يمكنك إلغاء الاشتراك أو سحب موافقتك في أي وقت من
+                خلال استخدام رابط إلغاء الاشتراك في أي رسالة تسويقية نرسلها أو عن طريق التواصل معنا.
+              </p>
+            </li>
+            <li>
+              <p><strong>لإدارة طلباتك:</strong> لمتابعة طلباتك المقدمة إلينا وإدارتها.</p>
+            </li>
+            <li>
+              <p>
+                <strong>لمعاملات نقل الأعمال:</strong> قد نستخدم بياناتك الشخصية لتقييم أو تنفيذ
+                عملية اندماج أو تصفية أو إعادة هيكلة أو إعادة تنظيم أو حل أو بيع أو نقل بعض أو كل
+                أصولنا، سواء كمنشأة مستمرة أو كجزء من إجراءات إفلاس أو تصفية أو إجراءات مماثلة،
+                تكون فيها البيانات الشخصية التي نحتفظ بها عن مستخدمي خدمتنا ضمن الأصول المنقولة.
+              </p>
+            </li>
+            <li>
+              <p>
+                <strong>لأغراض أخرى:</strong> قد نستخدم معلوماتك لأغراض أخرى، مثل تحليل البيانات،
+                وتحديد اتجاهات الاستخدام، وقياس فعالية حملاتنا الترويجية، وتقييم وتحسين خدمتنا
+                ومنتجاتنا وخدماتنا وتسويقنا وتجربتك.
+              </p>
+            </li>
+          </ul>
+          <p>قد نشارك بياناتك الشخصية في الحالات التالية:</p>
+          <ul>
+            <li>
+              <strong>مع مقدّمي الخدمات:</strong> قد نشارك بياناتك الشخصية مع مقدّمي الخدمات لمراقبة
+              وتحليل استخدام خدمتنا، وللتواصل معك.
+            </li>
+            <li>
+              <strong>لمعاملات نقل الأعمال:</strong> قد نشارك بياناتك الشخصية أو ننقلها فيما يتعلق
+              بأي اندماج أو بيع لأصول الشركة أو تمويل أو استحواذ على كل أعمالنا أو جزء منها لصالح
+              شركة أخرى، أو أثناء المفاوضات بشأن ذلك.
+            </li>
+            <li>
+              <strong>مع الشركات التابعة:</strong> قد نشارك بياناتك الشخصية مع شركاتنا التابعة، وفي
+              هذه الحالة سنُلزم تلك الشركات باحترام سياسة الخصوصية هذه. تشمل الشركات التابعة شركتنا
+              الأم وأي شركات فرعية أخرى أو شركاء مشاريع مشتركة أو شركات أخرى نسيطر عليها أو تخضع
+              لسيطرة مشتركة معنا.
+            </li>
+            <li>
+              <strong>مع مستخدمين آخرين:</strong> إذا كانت خدمتنا توفر مساحات عامة، فعند مشاركتك
+              لبيانات شخصية أو تفاعلك بأي شكل آخر في المساحات العامة مع مستخدمين آخرين، فقد يطّلع
+              جميع المستخدمين على تلك المعلومات وقد يتم توزيعها علناً خارج الخدمة.
+            </li>
+            <li>
+              <strong>بموافقتك:</strong> يجوز لنا الإفصاح عن بياناتك الشخصية لأي غرض آخر بعد الحصول
+              على موافقتك.
+            </li>
+          </ul>
+
+          <h3 id="retention-of-your-personal-data">
+            <span>2.3 الاحتفاظ ببياناتك الشخصية</span>
+            <a class="heading-anchor" href="#retention-of-your-personal-data" aria-label="نسخ رابط القسم">#</a>
+          </h3>
+          <p>
+            ستحتفظ الشركة ببياناتك الشخصية فقط للمدة اللازمة للأغراض المنصوص عليها في سياسة الخصوصية
+            هذه. وسنحتفظ ببياناتك الشخصية ونستخدمها بالقدر اللازم للامتثال لالتزاماتنا القانونية
+            (على سبيل المثال، إذا طُلب منا الاحتفاظ ببياناتك للامتثال للقوانين المعمول بها)، وحل
+            النزاعات، وإنفاذ اتفاقياتنا وسياساتنا القانونية.
+          </p>
+          <p>
+            حيثما أمكن، نطبق فترات احتفاظ أقصر و/أو نقلل إمكانية تحديد الهوية عن طريق حذف البيانات
+            أو تجميعها أو إخفاء هويتها. وما لم يُذكر خلاف ذلك، فإن فترات الاحتفاظ أدناه هي فترات
+            قصوى («تصل إلى»)، وقد نحذف البيانات أو نجعلها مجهولة الهوية في وقت أبكر عندما لم تعد
+            مطلوبة للغرض ذي الصلة. نطبق فترات احتفاظ مختلفة على الفئات المختلفة من البيانات الشخصية
+            بناءً على غرض المعالجة والالتزامات القانونية:
+          </p>
+          <ul>
+            <li>
+              <p>معلومات الحساب</p>
+              <ul>
+                <li>
+                  حسابات المستخدمين: يُحتفظ بها طوال مدة علاقة حسابك بالإضافة إلى مدة تصل إلى 24
+                  شهراً بعد إغلاق الحساب للتعامل مع أي مشكلات بعد الإنهاء أو حل النزاعات.
+                </li>
+              </ul>
+            </li>
+            <li>
+              <p>بيانات الاستخدام</p>
+              <ul>
+                <li>
+                  <p>
+                    إحصائيات استخدام التطبيق: لمدة تصل إلى 24 شهراً لفهم مدى تبني الميزات وتحسين
+                    الخدمة.
+                  </p>
+                </li>
+                <li>
+                  <p>
+                    سجلات الخادم (عناوين IP وأوقات الوصول): لمدة تصل إلى 24 شهراً لأغراض المراقبة
+                    الأمنية واستكشاف الأخطاء وإصلاحها.
+                  </p>
+                </li>
+              </ul>
+            </li>
+          </ul>
+          <p>
+            يُحتفظ ببيانات الاستخدام وفقاً لفترات الاحتفاظ الموضحة أعلاه، وقد يُحتفظ بها لفترة أطول
+            فقط عند الضرورة لأغراض الأمان أو منع الاحتيال أو الامتثال القانوني.
+          </p>
+          <p>قد نحتفظ بالبيانات الشخصية لما بعد الفترات المذكورة أعلاه لأسباب مختلفة:</p>
+          <ul>
+            <li>
+              الالتزام القانوني: أن نكون ملزمين قانوناً بالاحتفاظ ببيانات محددة (مثل السجلات المالية
+              للجهات الضريبية).
+            </li>
+            <li>المطالبات القانونية: أن تكون البيانات ضرورية لإثبات مطالبات قانونية أو ممارستها أو الدفاع عنها.</li>
+            <li>طلبك الصريح: أن تطلب منا الاحتفاظ بمعلومات محددة.</li>
+            <li>القيود التقنية: وجود البيانات في أنظمة النسخ الاحتياطي المجدولة للحذف الدوري.</li>
+          </ul>
+          <p>يمكنك طلب معلومات حول مدة احتفاظنا ببياناتك الشخصية عن طريق التواصل معنا.</p>
+          <p>
+            عند انتهاء فترات الاحتفاظ، نقوم بحذف البيانات الشخصية أو إخفاء هويتها بشكل آمن وفقاً
+            للإجراءات التالية:
+          </p>
+          <ul>
+            <li>الحذف: تتم إزالة البيانات الشخصية من أنظمتنا ولا تعود خاضعة للمعالجة النشطة.</li>
+            <li>
+              الاحتفاظ بالنسخ الاحتياطية: قد تبقى نسخ متبقية في النسخ الاحتياطية المشفرة لفترة
+              محدودة تتوافق مع جدول الاحتفاظ بالنسخ الاحتياطية لدينا، ولا تتم استعادتها إلا عند
+              الضرورة لأغراض الأمان أو التعافي من الكوارث أو الامتثال القانوني.
+            </li>
+            <li>
+              إخفاء الهوية: في بعض الحالات، نحول البيانات الشخصية إلى بيانات إحصائية مجهولة الهوية لا
+              يمكن ربطها بك مجدداً. وقد يُحتفظ بهذه البيانات مجهولة الهوية إلى أجل غير مسمى لأغراض
+              البحث والتحليل.
+            </li>
+          </ul>
+
+          <h3 id="transfer-of-your-personal-data">
+            <span>2.4 نقل بياناتك الشخصية</span>
+            <a class="heading-anchor" href="#transfer-of-your-personal-data" aria-label="نسخ رابط القسم">#</a>
+          </h3>
+          <p>
+            تتم معالجة معلوماتك، بما في ذلك البيانات الشخصية، في مكاتب التشغيل الخاصة بالشركة وفي أي
+            أماكن أخرى يتواجد فيها الأطراف المشاركون في المعالجة. ويعني ذلك أن هذه المعلومات قد تُنقل
+            إلى — ويُحتفظ بها على — أجهزة كمبيوتر تقع خارج ولايتك أو محافظتك أو دولتك أو أي ولاية
+            قضائية حكومية أخرى حيث قد تختلف قوانين حماية البيانات عن قوانين ولايتك القضائية.
+          </p>
+          <p>
+            حيثما يقتضي القانون المعمول به، سنضمن خضوع عمليات النقل الدولي لبياناتك الشخصية للضمانات
+            المناسبة، وحيثما كان ذلك ذا صلة، للتدابير التكميلية. ستتخذ الشركة جميع الخطوات اللازمة
+            بشكل معقول لضمان معاملة بياناتك بأمان ووفقاً لسياسة الخصوصية هذه، ولن يتم نقل بياناتك
+            الشخصية إلى أي مؤسسة أو دولة ما لم تكن هناك ضوابط كافية مطبقة، بما في ذلك أمان بياناتك
+            وغيرها من المعلومات الشخصية.
+          </p>
+
+          <h3 id="delete-your-personal-data">
+            <span>2.5 حذف بياناتك الشخصية</span>
+            <a class="heading-anchor" href="#delete-your-personal-data" aria-label="نسخ رابط القسم">#</a>
+          </h3>
+          <p>
+            يحق لك حذف البيانات الشخصية التي جمعناها عنك أو أن تطلب منا المساعدة في حذفها.
+          </p>
+          <p>قد تمنحك خدمتنا إمكانية حذف معلومات معينة عنك من داخل الخدمة نفسها.</p>
+          <p>
+            يمكنك تحديث معلوماتك أو تعديلها أو حذفها في أي وقت عن طريق تسجيل الدخول إلى حسابك، إذا
+            كان لديك حساب، وزيارة قسم إعدادات الحساب الذي يتيح لك إدارة معلوماتك الشخصية. كما يمكنك
+            التواصل معنا لطلب الوصول إلى أي بيانات شخصية قدمتها لنا أو تصحيحها أو حذفها.
+          </p>
+          <p>
+            ومع ذلك، يرجى ملاحظة أننا قد نحتاج إلى الاحتفاظ بمعلومات معينة عندما يكون لدينا التزام
+            قانوني أو أساس مشروع للقيام بذلك.
+          </p>
+
+          <h3 id="disclosure-of-your-personal-data">
+            <span>2.6 الإفصاح عن بياناتك الشخصية</span>
+            <a class="heading-anchor" href="#disclosure-of-your-personal-data" aria-label="نسخ رابط القسم">#</a>
+          </h3>
+
+          <h4 id="business-transactions">
+            <span>2.6.1 المعاملات التجارية</span>
+            <a class="heading-anchor" href="#business-transactions" aria-label="نسخ رابط القسم">#</a>
+          </h4>
+          <p>
+            إذا شاركت الشركة في عملية اندماج أو استحواذ أو بيع أصول، فقد يتم نقل بياناتك الشخصية.
+            وسنقدم لك إشعاراً قبل نقل بياناتك الشخصية وخضوعها لسياسة خصوصية مختلفة.
+          </p>
+
+          <h4 id="law-enforcement">
+            <span>2.6.2 إنفاذ القانون</span>
+            <a class="heading-anchor" href="#law-enforcement" aria-label="نسخ رابط القسم">#</a>
+          </h4>
+          <p>
+            في ظل ظروف معينة، قد يُطلب من الشركة الإفصاح عن بياناتك الشخصية إذا كان ذلك مطلوباً
+            بموجب القانون أو استجابةً لطلبات صالحة من السلطات العامة (مثل محكمة أو جهة حكومية).
+          </p>
+
+          <h4 id="other-legal-requirements">
+            <span>2.6.3 المتطلبات القانونية الأخرى</span>
+            <a class="heading-anchor" href="#other-legal-requirements" aria-label="نسخ رابط القسم">#</a>
+          </h4>
+          <p>
+            يجوز للشركة الإفصاح عن بياناتك الشخصية بحسن نية إذا اعتقدت أن هذا الإجراء ضروري من أجل:
+          </p>
+          <ul>
+            <li>الامتثال لالتزام قانوني</li>
+            <li>حماية حقوق أو ممتلكات الشركة والدفاع عنها</li>
+            <li>منع أو التحقيق في أي مخالفات محتملة تتعلق بالخدمة</li>
+            <li>حماية السلامة الشخصية لمستخدمي الخدمة أو الجمهور</li>
+            <li>الحماية من المسؤولية القانونية</li>
+          </ul>
+
+          <h3 id="security-of-your-personal-data">
+            <span>2.7 أمان بياناتك الشخصية</span>
+            <a class="heading-anchor" href="#security-of-your-personal-data" aria-label="نسخ رابط القسم">#</a>
+          </h3>
+          <p>
+            إن أمان بياناتك الشخصية أمر مهم بالنسبة لنا، ولكن تذكّر أنه لا توجد طريقة نقل عبر
+            الإنترنت أو طريقة تخزين إلكتروني آمنة بنسبة 100%. وبينما نسعى لاستخدام وسائل مقبولة
+            تجارياً لحماية بياناتك الشخصية، لا يمكننا ضمان أمانها المطلق.
+          </p>
+
+          <h2 id="do-not-track-policy-as-required-by-california-online-privacy-protection-act-caloppa">
+            <span>3. سياسة «عدم التتبع» وفق قانون حماية الخصوصية عبر الإنترنت في كاليفورنيا (CalOPPA)</span>
+            <a
+              class="heading-anchor"
+              href="#do-not-track-policy-as-required-by-california-online-privacy-protection-act-caloppa"
+              aria-label="نسخ رابط القسم"
+              >#</a
+            >
+          </h2>
+          <p>خدمتنا لا تستجيب لإشارات «عدم التتبع» (Do Not Track).</p>
+          <p>
+            ومع ذلك، تتتبع بعض مواقع الطرف الثالث أنشطة التصفح الخاصة بك. وإذا كنت تزور مثل هذه
+            المواقع، يمكنك ضبط التفضيلات في متصفح الويب الخاص بك لإبلاغ المواقع بأنك لا ترغب في أن
+            يتم تتبعك. يمكنك تفعيل أو تعطيل خاصية DNT عبر زيارة صفحة التفضيلات أو الإعدادات في
+            متصفح الويب الخاص بك.
+          </p>
+
+          <h2 id="children-s-and-minors-privacy">
+            <span>4. خصوصية الأطفال والقُصّر</span>
+            <a class="heading-anchor" href="#children-s-and-minors-privacy" aria-label="نسخ رابط القسم">#</a>
+          </h2>
+          <p>
+            الخدمة غير موجّهة لأي شخص يقل عمره عن 16 عاماً، ونحن لا نجمع عن علم أي معلومات شخصية من
+            أشخاص تقل أعمارهم عن 16 عاماً.
+          </p>
+          <p>
+            إذا كنت والداً أو وصياً وتعتقد أن طفلك قد زودنا بمعلومات شخصية، فيرجى التواصل معنا. وإذا
+            علمنا أننا جمعنا معلومات شخصية من أي شخص يقل عمره عن 16 عاماً، سنتخذ خطوات لحذف تلك
+            المعلومات من خوادمنا في أسرع وقت ممكن بشكل معقول.
+          </p>
+          <p>
+            تحدد بعض الدول والولايات سناً أعلى يمكن للفرد عنده الموافقة على معالجة معلوماته الشخصية
+            بنفسه. وحيثما نعتمد على الموافقة كأساس قانوني وكان القانون المنطبق على المستخدم يحدد سناً
+            أعلى من 16 عاماً، فقد نطلب موافقة أحد والدي المستخدم أو وصيه قبل جمع معلوماته الشخصية
+            واستخدامها.
+          </p>
+
+          <h2 id="links-to-other-websites">
+            <span>5. الروابط لمواقع إلكترونية أخرى</span>
+            <a class="heading-anchor" href="#links-to-other-websites" aria-label="نسخ رابط القسم">#</a>
+          </h2>
+          <p>
+            قد تحتوي خدمتنا على روابط لمواقع إلكترونية أخرى لا نقوم بتشغيلها. إذا نقرت على رابط طرف
+            ثالث، فسيتم توجيهك إلى موقع ذلك الطرف الثالث. وننصحك بشدة بمراجعة سياسة الخصوصية لكل
+            موقع تزوره.
+          </p>
+          <p>
+            ليس لدينا أي سيطرة ولا نتحمل أي مسؤولية عن المحتوى أو سياسات الخصوصية أو الممارسات
+            الخاصة بأي مواقع أو خدمات تابعة لأطراف ثالثة.
+          </p>
+
+          <h2 id="changes-to-this-privacy-policy">
+            <span>6. التغييرات على سياسة الخصوصية هذه</span>
+            <a class="heading-anchor" href="#changes-to-this-privacy-policy" aria-label="نسخ رابط القسم">#</a>
+          </h2>
+          <p>
+            قد نقوم بتحديث سياسة الخصوصية الخاصة بنا من وقت لآخر. وسنخطرك بأي تغييرات عن طريق نشر
+            سياسة الخصوصية الجديدة في هذه الصفحة.
+          </p>
+          <p>
+            سنبلغك عبر البريد الإلكتروني و/أو من خلال إشعار بارز على خدمتنا قبل أن يصبح التغيير
+            ساري المفعول، وسنقوم بتحديث تاريخ «آخر تحديث» أعلى سياسة الخصوصية هذه.
+          </p>
+          <p>
+            ننصحك بمراجعة سياسة الخصوصية هذه بشكل دوري للاطلاع على أي تغييرات. وتصبح التغييرات على
+            سياسة الخصوصية هذه سارية المفعول فور نشرها في هذه الصفحة.
+          </p>
+
+          <h2 id="contact-us">
+            <span>7. تواصل معنا</span>
+            <a class="heading-anchor" href="#contact-us" aria-label="نسخ رابط القسم">#</a>
+          </h2>
+          <p>إذا كانت لديك أي أسئلة حول سياسة الخصوصية هذه، يمكنك التواصل معنا:</p>
+          <div class="contact-box">
+            <ul>
+              <li>
+                عبر البريد الإلكتروني:
+                <a href="mailto:abanwbbekhiet@gmail.com" target="_blank" rel="noopener noreferrer">
+                  abanwbbekhiet@gmail.com
+                </a>
+              </li>
+            </ul>
+            <a href="mailto:abanwbbekhiet@gmail.com" class="btn btn-primary">إرسال بريد إلكتروني</a>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>© <span id="currentYear">2026</span> طازج (tazag) — جميع الحقوق محفوظة.</span>
+      <span>تاريخ السريان: 27 نوفمبر 2026</span>
+    </footer>
+
+    <button
+      type="button"
+      class="back-to-top"
+      id="backToTop"
+      aria-label="العودة للأعلى"
+      title="العودة للأعلى"
+    >
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m18 15-6-6-6 6" />
+      </svg>
+    </button>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      (function () {
+        var progressBar = document.getElementById('progressBar');
+        var backToTop = document.getElementById('backToTop');
+        var printBtn = document.getElementById('printBtn');
+        var tocToggle = document.getElementById('tocToggle');
+        var tocBody = document.getElementById('tocBody');
+        var tocLinks = Array.from(document.querySelectorAll('#tocList a[href^="#"]'));
+        var headings = Array.from(
+          document.querySelectorAll('#policyArticle h2[id], #policyArticle h3[id], #policyArticle h4[id]'),
+        );
+        var anchors = Array.from(document.querySelectorAll('.heading-anchor'));
+        var searchInput = document.getElementById('policySearch');
+        var toastEl = document.getElementById('toast');
+        var yearEl = document.getElementById('currentYear');
+        var toastTimer = null;
+
+        if (yearEl) {
+          yearEl.textContent = String(Math.max(2026, new Date().getFullYear()));
+        }
+
+        function showToast(message) {
+          if (!toastEl) return;
+          toastEl.textContent = message;
+          toastEl.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            toastEl.classList.remove('show');
+          }, 2200);
+        }
+
+        function updateScrollState() {
+          var scrollTop = window.scrollY || document.documentElement.scrollTop;
+          var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          var ratio = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+          if (progressBar) {
+            progressBar.style.width = ratio.toFixed(1) + '%';
+          }
+          if (backToTop) {
+            backToTop.classList.toggle('visible', scrollTop > 320);
+          }
+
+          var activeId = '';
+          var offset = 130;
+          for (var i = 0; i < headings.length; i++) {
+            var rect = headings[i].getBoundingClientRect();
+            if (rect.top <= offset) {
+              activeId = headings[i].id;
+            }
+          }
+          if (!activeId && headings[0]) {
+            activeId = headings[0].id;
+          }
+          tocLinks.forEach(function (link) {
+            var isActive = link.getAttribute('href') === '#' + activeId;
+            link.classList.toggle('active', isActive);
+          });
+        }
+
+        window.addEventListener('scroll', updateScrollState, { passive: true });
+        window.addEventListener('resize', updateScrollState, { passive: true });
+        updateScrollState();
+
+        if (backToTop) {
+          backToTop.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
+
+        if (printBtn) {
+          printBtn.addEventListener('click', function () {
+            window.print();
+          });
+        }
+
+        if (tocToggle && tocBody) {
+          tocToggle.addEventListener('click', function () {
+            var collapsed = tocBody.classList.toggle('collapsed');
+            tocToggle.setAttribute('aria-expanded', String(!collapsed));
+            tocToggle.textContent = collapsed ? 'إظهار' : 'إخفاء';
+          });
+        }
+
+        anchors.forEach(function (anchor) {
+          anchor.addEventListener('click', function (e) {
+            var href = anchor.getAttribute('href');
+            if (!href) return;
+            var fullUrl = window.location.origin + window.location.pathname + href;
+            if (navigator.clipboard && navigator.clipboard.writeText && window.location.origin !== 'null') {
+              navigator.clipboard.writeText(fullUrl).then(
+                function () {
+                  showToast('تم نسخ رابط القسم');
+                },
+                function () {},
+              );
+            } else {
+              e.preventDefault();
+              var target = document.querySelector(href);
+              if (target) target.scrollIntoView({ behavior: 'smooth' });
+              history.replaceState(null, '', href);
+              showToast('تم الانتقال إلى القسم');
+            }
+          });
+        });
+
+        if (searchInput) {
+          searchInput.addEventListener('input', function () {
+            var q = searchInput.value.trim().toLowerCase();
+            tocLinks.forEach(function (link) {
+              var li = link.closest('li');
+              if (!li) return;
+              if (!q) {
+                li.style.display = '';
+                return;
+              }
+              var matchSelf = link.textContent.toLowerCase().includes(q);
+              var childLinks = Array.from(li.querySelectorAll('a'));
+              var matchChild = childLinks.some(function (child) {
+                return child.textContent.toLowerCase().includes(q);
+              });
+              li.style.display = matchSelf || matchChild ? '' : 'none';
+            });
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
